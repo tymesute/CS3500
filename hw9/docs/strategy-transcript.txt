@@ -1,0 +1,15 @@
+Simplest Strategy: CornerStrategy
+
+Inspected (0,0)
+Inspected (0,2)
+Inspected (2,0)
+Inspected (2,2)
+Inspected (0,0)
+Inspected (0,1)
+Inspected (0,2)
+Inspected (1,0)
+Inspected (1,1)
+Inspected (1,2)
+Inspected (2,0)
+Inspected (2,1)
+Inspected (2,2)

@@ -1,0 +1,53 @@
+Design Document for Three Trios Game Setup and Gameplay
+
+1. Instantiating the players
+The game involves two players which are instantiated with the player type and the
+list of cards they hold. This example takes in an empty list as the cards are dealt from the
+card configuration in startGame().
+Ex:
+Player player1 = new HumanPlayer(new ArrayList<>());
+Player player2 = new HumanPlayer(new ArrayList<>());
+
+2. The Model
+The model is instantiated once, and the game is initialized with a configuration grid
+and a deck of cards.
+Ex:
+GameModel model = new GameModel();
+
+3. Setting Up the Game
+The configurations are read using GridConfigurationReader and CardConfigurationReader.
+These readers parse the files and return the grid and card list which are used to
+initialize the model.
+Ex:
+File gridFile = new File("grid_config.txt");
+File cardFile = new File("card_config.txt");
+GridConfigurationReader gridReader = new GridConfigurationReader(gridFile);
+CardConfigurationReader cardReader = new CardConfigurationReader(cardFile);
+Tile[][] grid = gridReader.readConfig();
+List<Card> cards = cardReader.readConfig();
+
+4. Starting the game:
+The startGame method of GameModel validates the input, initializes the grid, assigns cards to
+each player, and sets the turn order.
+Ex:
+model.startGame(grid, cards, true, player1, player2);
+
+5. Playing to Grid
+Once the game is set up, each player can take turns playing cards to the grid.
+Assume that player1 is the current player.
+Ex:
+Card selectedCard = player1.getHand().get(0);
+model.playToGrid(selectedCard, 1, 1);
+
+*After calling playToGrid, the method does not automatically remove the played card from the
+player's hand. This is because such sequence should be managed by the controller. To remove the played
+card, include...
+model.getCurrentPlayer().removeFromHand(selectedCard);
+
+6. Rendering the game
+Render the text-based output using the view
+Ex:
+StringBuilder output = new StringBuilder();
+GameTextView view = new GameTextView(model, model.getCurrentTurn(), output);
+view.render();
+System.out.println(output.toString());
